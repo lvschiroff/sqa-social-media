@@ -34,6 +34,7 @@ export default function Home() {
         limit: POSTS_PER_PAGE,
         userId: user?.id,
       });
+      console.log(response.posts[0]);
 
       if (page === 0) {
         setPosts(response.posts);
