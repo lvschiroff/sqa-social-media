@@ -12,6 +12,7 @@ jest.mock("next/navigation", () => ({
 }));
 
 describe("SignIn Component", () => {
+  // Repare no 'async () =>' aqui embaixo, ele resolve o erro da imagem!
   it("deve exibir erro para email inválido", async () => {
     const { container } = render(
       <AuthProvider>
@@ -23,7 +24,6 @@ describe("SignIn Component", () => {
     const passwordInput = screen.getByPlaceholderText("••••••••");
     const form = container.querySelector("form");
 
-    // 1. Injeta os dados inválidos nos campos
     fireEvent.change(emailInput, {
       target: { value: "email-invalido" },
     });
@@ -34,14 +34,12 @@ describe("SignIn Component", () => {
 
     fireEvent.blur(emailInput);
 
-    // 2. Dispara o submit
     if (form) {
       fireEvent.submit(form);
     } else {
       throw new Error("Formulário não encontrado");
     }
 
-    // 3. Aguarda e valida coletando múltiplos elementos sem quebrar o teste
     await waitFor(() => {
       const errorElements = screen.getAllByText(/inválido/i);
       expect(errorElements.length).toBeGreaterThan(0);
