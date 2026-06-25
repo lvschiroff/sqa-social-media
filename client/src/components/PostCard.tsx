@@ -14,7 +14,7 @@ export default function PostCard({
   isAuthenticated,
   onLike,
 }: PostCardProps) {
-  const [liked, setLiked] = useState(post.liked);
+  const [liked, setLiked] = useState<boolean>(post.liked ?? false);
   const [isLoading, setIsLoading] = useState(false);
 
   async function handleLike() {
@@ -25,7 +25,7 @@ export default function PostCard({
 
     setIsLoading(true);
     const previousLiked = liked;
-    setLiked(!liked);
+    setLiked(prev => !prev);
 
     try {
       await onLike(post.id);
@@ -76,6 +76,20 @@ export default function PostCard({
       >
         {post.body}
       </p>
+      {post.reactions && (
+  <div
+    style={{
+      marginBottom: "1rem",
+      display: "flex",
+      gap: "1rem",
+      color: "var(--foreground)",
+      fontSize: "0.9rem",
+    }}
+  >
+    <span>👍 Likes: {post.reactions.likes}</span>
+    <span>👎 Dislikes: {post.reactions.dislikes}</span>
+  </div>
+)}
 
       <div
         style={{
